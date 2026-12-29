@@ -63,7 +63,7 @@ function navigate(href: string) {
 
 <template>
   <LteDashboardLayout
-    brand-text="Andrea"
+    brand-text="Sistema escolar"
     :menu-items="menu"
     :current-path="route.path"
     :link-component="NuxtLink"
@@ -75,7 +75,7 @@ function navigate(href: string) {
     <slot />
 
     <template #footer>
-      <strong>Andrea</strong>
+      <strong>Sistema escolar</strong>
       &nbsp;· AdminLTE 4
     </template>
   </LteDashboardLayout>
