@@ -1,55 +1,30 @@
-# Despliegue Morfeo (Git)
+# Despliegue Morfeo (Git manual)
 
 Producción: **https://libroclases.servepics.com** en `/var/www/proyectos/andrea`.
 
 ## Flujo habitual
 
 1. Desarrollo en ramas locales.
-2. Merge a **`master`** y **`git push origin master`**.
-3. GitHub Actions ejecuta `scripts/deploy-morfeo.sh` en el servidor (o lo lanzas a mano).
-
-El deploy **no** importa la base de datos. Solo corre **`php artisan migrate --force`** si hay migraciones nuevas.
-
-## Primera vez (bootstrap del script)
-
-Si `deploy-morfeo.sh` aún no está en el servidor, sube los scripts una vez:
+2. Merge a **`master`**.
+3. Desde la raíz del repo (en rama `master`):
 
 ```bash
-scp scripts/deploy-morfeo.sh morfeo:/var/www/proyectos/andrea/scripts/
-ssh morfeo 'chmod +x /var/www/proyectos/andrea/scripts/deploy-morfeo.sh'
+./sincronizar.bash
 ```
 
-Luego haz push de `master` con los archivos del repo.
+Eso hace **`git push origin master`** y en el servidor ejecuta `scripts/deploy-morfeo.sh` (actualiza a `origin/master`, `composer`, **`php artisan migrate --force`**, build Nuxt, reinicio de servicios).
 
-## Secretos en GitHub
+No se importa la base de datos en este flujo.
 
-En el repo **colegioAndrea** → Settings → Secrets and variables → Actions:
+## Requisitos
 
-| Secreto | Ejemplo |
-|---------|---------|
-| `MORFEO_SSH_HOST` | `libroclases.servepics.com` o `181.163.86.234` |
-| `MORFEO_SSH_USER` | `alex` |
-| `MORFEO_SSH_PRIVATE_KEY` | Llave privada SSH cuyo **público** está en `~/.ssh/authorized_keys` de Morfeo (puede ser una llave solo para CI) |
-
-Generar llave solo para deploy (en tu PC):
-
-```bash
-ssh-keygen -t ed25519 -f ~/.ssh/morfeo_deploy -N ""
-ssh-copy-id -i ~/.ssh/morfeo_deploy.pub morfeo
-# Pegar contenido de ~/.ssh/morfeo_deploy en MORFEO_SSH_PRIVATE_KEY
-```
-
-## Deploy manual (sin esperar Actions)
-
-Tras `git push origin master`:
-
-```bash
-bash scripts/trigger-deploy-morfeo.sh
-```
+- SSH configurado como host **`morfeo`** (o variable `MORFEO_SSH_HOST`).
+- Estar en rama **`master`** sin cambios sin commit.
+- En Morfeo: repo clonado y `backend/.env` propio de producción.
 
 ## Sync completo código + BD (excepción)
 
-Solo para clonar demo desde local; **no** es el deploy de producción:
+Solo para clonar demo desde local; **no** usar en producción habitual:
 
 ```bash
 bash scripts/sync-morfeo.sh

@@ -54,9 +54,13 @@ curl -X POST http://localhost:8000/api/login \
 
 ## Despliegue Morfeo (producción)
 
-Push a **`master`** → GitHub Actions despliega en Morfeo (Git + migraciones, sin volcar BD).
+En rama **`master`**, sin cambios pendientes:
 
-Detalle: [docs/DEPLOY-MORFEO.md](docs/DEPLOY-MORFEO.md)
+```bash
+./sincronizar.bash
+```
+
+Sube `master` a GitHub y despliega en Morfeo (Git + migraciones, sin volcar BD). Detalle: [docs/DEPLOY-MORFEO.md](docs/DEPLOY-MORFEO.md)
 
 ## Despliegue en XAMPP
 
