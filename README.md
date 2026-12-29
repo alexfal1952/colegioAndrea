@@ -52,6 +52,12 @@ curl -X POST http://localhost:8000/api/login \
   -d '{"email":"admin@andrea.com","password":"password123"}'
 ```
 
+## Despliegue Morfeo (producción)
+
+Push a **`master`** → GitHub Actions despliega en Morfeo (Git + migraciones, sin volcar BD).
+
+Detalle: [docs/DEPLOY-MORFEO.md](docs/DEPLOY-MORFEO.md)
+
 ## Despliegue en XAMPP
 
 Para producción en XAMPP (sin Docker):

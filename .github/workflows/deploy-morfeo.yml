@@ -1,0 +1,29 @@
+name: Deploy Morfeo (master)
+
+on:
+  push:
+    branches:
+      - master
+
+concurrency:
+  group: deploy-morfeo
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.MORFEO_SSH_HOST }}
+          username: ${{ secrets.MORFEO_SSH_USER }}
+          key: ${{ secrets.MORFEO_SSH_PRIVATE_KEY }}
+          script_stop: true
+          command_timeout: 30m
+          script: |
+            cd /var/www/proyectos/andrea
+            git fetch origin
+            git checkout master
+            git reset --hard origin/master
+            bash scripts/deploy-morfeo.sh
