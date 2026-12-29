@@ -7,7 +7,7 @@ const authType = computed(() => (route.path.includes('register') ? 'register' : 
 <template>
   <LteAuthLayout :auth-type="authType" variant="v2" logo-href="/login">
     <template #logo>
-      <span class="fw-bold fs-3 text-primary">Andrea</span>
+      <span class="fw-bold fs-3 text-primary">Sistema escolar</span>
     </template>
     <slot />
   </LteAuthLayout>
